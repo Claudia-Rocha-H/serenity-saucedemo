@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+
+# Serenity reports
+target/
+site/
+
+# IntelliJ / VSCode
+.idea/
+.vscode/
+*.iml
+
+# Java
+*.class
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Selenium / Drivers
+drivers/
+
+# Reports
+reports/
+
+# Temporary files
+out/
+bin/
+
+# Environment
+.env

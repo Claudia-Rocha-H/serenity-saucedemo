@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.2.16'
+}
+
+group 'com.saucedemo'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    testImplementation 'net.serenity-bdd:serenity-core:4.2.16'
+    testImplementation 'net.serenity-bdd:serenity-junit5:4.2.16'
+    testImplementation 'net.serenity-bdd:serenity-screenplay:4.2.16'
+    testImplementation 'net.serenity-bdd:serenity-screenplay-webdriver:4.2.16'
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.2'
+    testImplementation 'io.cucumber:cucumber-java:7.18.0'
+    testImplementation 'io.cucumber:cucumber-junit:7.18.0'
+    testImplementation 'net.serenity-bdd:serenity-cucumber:4.2.16'
+    testImplementation 'org.junit.platform:junit-platform-suite:1.10.2'
+    testImplementation 'net.serenity-bdd:serenity-reports:4.2.16'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+test {
+    testLogging.showStandardStreams = true
+}
