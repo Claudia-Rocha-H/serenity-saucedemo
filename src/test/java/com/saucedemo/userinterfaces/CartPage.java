@@ -13,4 +13,8 @@ public class CartPage {
     public static final Target CART_ITEMS =
             Target.the("productos del carrito")
                     .located(By.className("cart_item"));
+
+    public static final Target CHECKOUT_BUTTON =
+            Target.the("botón checkout")
+                    .located(By.id("checkout"));
 }

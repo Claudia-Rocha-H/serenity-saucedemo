@@ -6,6 +6,10 @@ import net.serenitybdd.screenplay.Tasks;
 
 public class Pause implements Interaction {
 
+    private static final long MILLISECONDS_PER_SECOND = 150L;
+    private static final long MINIMUM_DELAY_MS = 100L;
+    private static final long MAXIMUM_DELAY_MS = 500L;
+
     private final int seconds;
 
     public Pause(int seconds) {
@@ -16,7 +20,10 @@ public class Pause implements Interaction {
     public <T extends Actor> void performAs(T actor) {
 
         try {
-            Thread.sleep(seconds * 1000L);
+            long delay = seconds * MILLISECONDS_PER_SECOND;
+            long boundedDelay = Math.max(MINIMUM_DELAY_MS, Math.min(delay, MAXIMUM_DELAY_MS));
+
+            Thread.sleep(boundedDelay);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
