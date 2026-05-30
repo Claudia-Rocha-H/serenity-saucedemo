@@ -1,4 +1,4 @@
-package com.saucedemo.userinterfaces;
+package com.saucedemo.ui;
 
 import org.openqa.selenium.By;
 
@@ -21,4 +21,8 @@ public class CheckoutPage {
     public static final Target CONTINUE_BUTTON =
             Target.the("botón continuar")
                     .located(By.id("continue"));
+
+    public static final Target ERROR_MESSAGE =
+            Target.the("mensaje de error de checkout")
+                    .located(By.cssSelector("[data-test='error']"));
 }

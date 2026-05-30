@@ -25,7 +25,7 @@ public class Pause implements Interaction {
 
             Thread.sleep(boundedDelay);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Thread.currentThread().interrupt();
         }
     }
 

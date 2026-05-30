@@ -3,7 +3,7 @@ package com.saucedemo.questions;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Question;
 
-import com.saucedemo.userinterfaces.CartPage;
+import com.saucedemo.ui.CartPage;
 
 public class CartItemCount implements Question<Integer> {
 

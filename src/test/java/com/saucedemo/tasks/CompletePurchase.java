@@ -1,7 +1,7 @@
 package com.saucedemo.tasks;
 
 import com.saucedemo.interactions.SafeClick;
-import com.saucedemo.userinterfaces.CheckoutOverviewPage;
+import com.saucedemo.ui.CheckoutOverviewPage;
 
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;

@@ -3,7 +3,7 @@ package com.saucedemo.tasks;
 import com.saucedemo.interactions.Pause;
 import com.saucedemo.interactions.SafeClick;
 
-import com.saucedemo.userinterfaces.CartPage;
+import com.saucedemo.ui.CartPage;
 
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;

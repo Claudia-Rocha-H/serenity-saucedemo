@@ -1,19 +1,21 @@
 package com.saucedemo.questions;
 
-import com.saucedemo.userinterfaces.CheckoutPage;
+import com.saucedemo.ui.CheckoutPage;
 
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Question;
 
-public class CheckoutValidationQuestion implements Question<Boolean> {
+public class CheckoutValidationQuestion implements Question<String> {
 
     @Override
-    public Boolean answeredBy(Actor actor) {
+    public String answeredBy(Actor actor) {
 
-        return CheckoutPage.CONTINUE_BUTTON.resolveFor(actor).isVisible();
+        return CheckoutPage.ERROR_MESSAGE
+                .resolveFor(actor)
+                .getText();
     }
 
-    public static CheckoutValidationQuestion stillOnForm() {
+    public static CheckoutValidationQuestion errorMessage() {
         return new CheckoutValidationQuestion();
     }
 }

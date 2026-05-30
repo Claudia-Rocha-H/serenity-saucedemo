@@ -1,4 +1,4 @@
-package com.saucedemo.userinterfaces;
+package com.saucedemo.ui;
 
 import org.openqa.selenium.By;
 

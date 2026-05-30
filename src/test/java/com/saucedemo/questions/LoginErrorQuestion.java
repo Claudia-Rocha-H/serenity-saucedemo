@@ -3,19 +3,19 @@ package com.saucedemo.questions;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Question;
 
-import com.saucedemo.userinterfaces.LoginPage;
+import com.saucedemo.ui.LoginPage;
 
-public class LoginErrorQuestion implements Question<Boolean> {
+public class LoginErrorQuestion implements Question<String> {
 
     @Override
-    public Boolean answeredBy(Actor actor) {
+    public String answeredBy(Actor actor) {
 
         return LoginPage.ERROR_MESSAGE
                 .resolveFor(actor)
-                .isVisible();
+                .getText();
     }
 
-    public static LoginErrorQuestion displayed() {
+    public static LoginErrorQuestion text() {
         return new LoginErrorQuestion();
     }
 }

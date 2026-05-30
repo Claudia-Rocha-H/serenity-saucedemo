@@ -1,16 +1,13 @@
 package com.saucedemo.stepdefinitions;
 
-import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 
 import com.saucedemo.questions.CartItemCount;
 import com.saucedemo.questions.CheckoutValidationQuestion;
 import com.saucedemo.questions.EmptyCartQuestion;
+import com.saucedemo.questions.LoginErrorQuestion;
 import com.saucedemo.questions.OrderConfirmationQuestion;
 import com.saucedemo.tasks.AddProducts;
 import com.saucedemo.tasks.CompletePurchase;
@@ -25,6 +22,7 @@ import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import net.serenitybdd.annotations.Managed;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 
@@ -32,33 +30,12 @@ public class SauceDemoStepDefinitions {
 
     Actor juan = Actor.named("Juan");
 
+    @Managed(driver = "chrome", uniqueSession = true)
     WebDriver driver;
 
     @Before
     public void setup() {
-
-        ChromeOptions options = new ChromeOptions();
-
-        options.addArguments("--start-maximized");
-
-        options.addArguments("--incognito");
-
-        options.addArguments("--disable-notifications");
-
-        options.addArguments("--disable-save-password-bubble");
-
-        options.addArguments("--disable-features=PasswordCheck");
-
-        options.setExperimentalOption(
-                "prefs",
-                Map.of(
-                        "credentials_enable_service", false,
-                        "profile.password_manager_enabled", false
-                )
-        );
-
-        driver = new ChromeDriver(options);
-
+        driver.manage().window().maximize();
         juan.can(BrowseTheWeb.with(driver));
     }
 
@@ -169,9 +146,7 @@ public class SauceDemoStepDefinitions {
     @Then("debería ver un mensaje de error {string}")
     public void validateErrorMessage(String expected) {
 
-        String actual = com.saucedemo.userinterfaces.LoginPage.ERROR_MESSAGE
-                .resolveFor(juan)
-                .getText();
+        String actual = LoginErrorQuestion.text().answeredBy(juan);
 
         assertTrue(actual.contains(expected));
     }
@@ -179,10 +154,11 @@ public class SauceDemoStepDefinitions {
     @Then("debería ver un error de validación del pago o del formulario")
     public void validateCheckoutValidationError() {
 
-        assertTrue(
-            CheckoutValidationQuestion.stillOnForm()
-                .answeredBy(juan)
-        );
+        String actual = CheckoutValidationQuestion
+                .errorMessage()
+                .answeredBy(juan);
+
+        assertTrue(actual.contains("Error"));
     }
 
         @Then("debería ver la confirmación de la orden y un número de pedido")

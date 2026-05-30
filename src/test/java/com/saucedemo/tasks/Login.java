@@ -4,7 +4,7 @@ import com.saucedemo.interactions.Pause;
 import com.saucedemo.interactions.SafeClick;
 import com.saucedemo.interactions.WaitForVisibility;
 
-import com.saucedemo.userinterfaces.LoginPage;
+import com.saucedemo.ui.LoginPage;
 
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;

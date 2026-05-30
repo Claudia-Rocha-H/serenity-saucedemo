@@ -1,4 +1,4 @@
-package com.saucedemo.userinterfaces;
+package com.saucedemo.ui;
 
 import net.serenitybdd.screenplay.targets.Target;
 import org.openqa.selenium.By;
